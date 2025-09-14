@@ -2,57 +2,60 @@ import React from 'react';
 import { Footer } from "flowbite-react";
 import { BsDribbble, BsFacebook, BsGithub, BsInstagram, BsTwitter } from "react-icons/bs";
 
-const FooterCard= () => {
+const FooterCard = () => {
   return (
-    <>
-      <Footer container className=" bg-slate-100 mt-[30px]">
-      <div className="w-[82%] mx-auto">
-        <div className="grid w-full justify-between sm:flex sm:justify-between md:flex md:grid-cols-1">
+    <Footer container className="bg-slate-200 mt-10 py-10">
+      <div className="w-[85%] mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+          {/* Brand Section */}
           <div>
             <Footer.Brand
-              src="../src/assets/stemlogo-removebg-preview.png" className="w-20 h-15 mt-4"
-              alt="Stem Logo"
+              src="../src/assets/delightech1.png"
+              alt="Delightech Logo"
+              className="w-24 h-auto mb-4"
             />
-            <p className="text-[17px]">
-            STEM website ​ដែល​រចនា​ឡើង​សម្រាប់​សិស្សដើម្បី​ចូល​រួម​ក្នុង​ការ​សិក្សា​សហការ និង​ការ​ចែក​រំលែក​ចំណេះដឹង <br />
-             អ្នកប្រើប្រាស់មានការគ្រប់គ្រងពេញលេញលើការធ្វើដំណើររបស់ពួកគេនិងបង្កើតមេរៀននៅក្នុងវេទិកា។
+            <p className="text-gray-700 text-sm md:text-base font-suwannaphum">
+              Leveraging FinTech and Core Banking expertise, we provide alternative credit scoring solutions that make financial services accessible, efficient, and secure for underserved communities.
             </p>
           </div>
-          <div className="grid grid-cols-2 gap-8 sm:mt-4 sm:grid-cols-3 sm:gap-6 ">
-            <div>
-              <Footer.Title title="គេហទំព័រ" className="font-suwannaphum text-2xl font-bold text-black "/>
-              <Footer.LinkGroup col className="text-[16px] font-suwannaphum -ml-5">
-                <Footer.Link href="#">មេរៀន</Footer.Link>
-                <Footer.Link href="#">ប្លុក</Footer.Link>
-                <Footer.Link href="#">វេទិកា</Footer.Link>
-                <Footer.Link href="#">វីដេអូ</Footer.Link>
-              </Footer.LinkGroup>
-            </div>
-            <div>
-              <Footer.Title title="ព័ឥមាន" className="font-suwannaphum text-2xl font-bold text-black"/>
-              <Footer.LinkGroup col className="text-[16px] font-suwannaphum -ml-5">
-                <Footer.Link href="#">អំពីយើង</Footer.Link>
-                <Footer.Link href="#">លក្ខខណ្ឌប្រើប្រាស់</Footer.Link>
-                <Footer.Link href="#">លក្ខខណ្ឌប្រើប្រាស់</Footer.Link>
-                <Footer.Link href="#">សាកសួរព័ឥមាន</Footer.Link>
-                <Footer.Link href="#">លក្ខខណ្ឌផ្សេងៗ</Footer.Link>
-              </Footer.LinkGroup>
-            </div>
-            <div>
-              <Footer.Title title="ទំនាក់ទំនងមកពួកយើង" className="font-suwannaphum text-2xl font-bold text-black"/>
-              <Footer.LinkGroup col className="text-[16px] font-suwannaphum -ml-5">
-                <Footer.Link href="#">ទំនាក់ទំនងមកពួកយើង</Footer.Link>
-                <Footer.Link href="#">អាសយដ្ធាន</Footer.Link>
-                <Footer.Link href="#">ក្រុមការងារ</Footer.Link>
-                <Footer.Link href="#">ផ្សេងៗ</Footer.Link>
-              </Footer.LinkGroup>
-            </div>
+
+          {/* Pages Section (3 links only) */}
+          <div>
+            <Footer.Title title="Pages" className="font-suwannaphum text-xl font-bold text-black ml-4"/>
+            <Footer.LinkGroup col className="font-suwannaphum text-gray-700 text-sm">
+              <Footer.Link href="#">Category</Footer.Link>
+              <Footer.Link href="#">Products</Footer.Link>
+              <Footer.Link href="#">AboutUs</Footer.Link>
+            </Footer.LinkGroup>
+          </div>
+
+          {/* Info Section */}
+          <div>
+            <Footer.Title title="Info" className="font-suwannaphum text-xl font-bold text-black ml-4"/>
+            <Footer.LinkGroup col className="font-suwannaphum text-gray-700 text-sm">
+              <Footer.Link href="#">About Us</Footer.Link>
+              <Footer.Link href="#">Terms of Use</Footer.Link>
+              <Footer.Link href="#">FAQs</Footer.Link>
+            </Footer.LinkGroup>
+          </div>
+
+          {/* Contact Section */}
+          <div>
+            <Footer.Title title="Contact" className="font-suwannaphum text-xl font-bold text-black ml-4"/>
+            <Footer.LinkGroup col className="font-suwannaphum text-gray-700 text-sm">
+              <Footer.Link href="#">Contact Us</Footer.Link>
+              <Footer.Link href="#">Address</Footer.Link>
+              <Footer.Link href="#">Team</Footer.Link>
+            </Footer.LinkGroup>
           </div>
         </div>
-        <Footer.Divider />
-        <div className="w-full sm:flex sm:items-center sm:justify-between">
-          <Footer.Copyright href="#" by=" 2024 Stem. All Rights Reserved" />
-          <div className="mt-4 flex space-x-6 sm:mt-0 sm:justify-center">
+
+        <Footer.Divider className="my-8" />
+
+        {/* Bottom Section */}
+        <div className="flex flex-col md:flex-row items-center justify-between">
+          <Footer.Copyright href="#" by="2024 Delightech. All Rights Reserved." />
+          <div className="mt-4 flex space-x-4 md:mt-0">
             <Footer.Icon href="#" icon={BsFacebook} />
             <Footer.Icon href="#" icon={BsInstagram} />
             <Footer.Icon href="#" icon={BsTwitter} />
@@ -62,8 +65,7 @@ const FooterCard= () => {
         </div>
       </div>
     </Footer>
-    </>
-  )
+  );
 }
 
 export default FooterCard;

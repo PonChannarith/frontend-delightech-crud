@@ -1,29 +1,28 @@
-import React from 'react';
-import './Background.css';
-import 'animate.css';
+import React from "react";
+import "./Background.css";
+import "animate.css";
 
 const Background = () => {
   return (
-    <div className="background">
-      <div className="content -mt-20 text-black">
-        <h1 className="text-white animate__animated animate__bounce">
-          សាលារៀនបែបឌីជីថល
-        </h1>
-        <br />
-        <div className="w-max mx-auto ">
-          <h1 className="overflow-hidden animate-typing mr-6 whitespace-nowrap border-r-4 border-r-white p-3 sm:text-[15px] md:text-5xl lg:text-6xl text-white font-bold">
-            សម្រាប់ អ្នកបង្រៀន និងអ្នករៀនជំនាន់ថ្មី
-          </h1>
-        </div>
-        <p className="text-white text-[20px] sm:text-1xl md:text-1.5xl lg:text-2xl">
-          សាលារៀននិម្មិតសម្រាប់គ្រូបង្រៀននិងអ្នកជំនាញធ្វើការចែករំលែកចំណេះដឹងហើយសិស្សអាចស្វ័យសិក្សា
+    <section className="background max-w-full">
+      <div className="overlay">
+        <div className="content">
+          <h2 className="text-white font-suwannaphum uppercase font-bold text-3xl sm:text-6xl lg:text-8xl">
+            Delightech Co., Ltd
+          </h2>
           <br />
-          បានដោយខ្លួនឯងនៅ លើសាលាឌីជីថល។ អ្នកអាចអានសៀវភៅ​ និងទស្សនាមេរៀនជាវីដេអូ​
-          ព្រមទាំងអាច <br />
-          ​បង្កើតសាលារៀន និងបញ្ចូលមេរៀនបានដោយឥតគិតថ្លៃផងដែរ។
-        </p>
+          <br />
+          <div className="w-max mx-auto">
+            <h1 className="animate-typing overflow-hidden font-suwannaphum whitespace-nowrap border-r-2 border-r-white text-lg text-justify mt-2 p-2 text-white font-bold md:text-3xl lg:text-4xl lg:p-4 2xl:text-5xl 2xl:ml-5">
+              Empowering Financial Access with AI & Blockchain
+            </h1>
+          </div>
+          <span className="text-white font-suwannaphum text-md font-normal mt-4 sm:px-16 lg:text-lg lg:mt-5 xl:px-52 line-clamp-3">
+            Leveraging FinTech and Core Banking expertise, we provide alternative credit scoring solutions that make financial services accessible, efficient, and secure for underserved communities.
+          </span>
+        </div>
       </div>
-    </div>
+    </section>
   );
 };
 

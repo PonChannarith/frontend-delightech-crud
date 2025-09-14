@@ -1,143 +1,142 @@
-import React from 'react';
-import { FaFacebook, FaGithub } from "react-icons/fa";
-import { FaTelegram } from "react-icons/fa";
+import React, { useEffect } from "react";
+import { FaFacebook, FaGithub, FaTelegram } from "react-icons/fa";
+import AOS from "aos";
+import "aos/dist/aos.css";
+import NarithImg from "../../assets/narith.jpg";
+import AboutUsImg from "../../assets/AboutUs_content.jpg";
+
 const AllAboutUs = () => {
+  useEffect(() => {
+    AOS.init({ once: true });
+  }, []);
+
+  // List of mentors
+  const mentors = [
+    {
+      name: "Pon Channarith",
+      role: "Full Stack Developer",
+      description: "Mentor Web development student at RUPP",
+      imgSrc: NarithImg,
+      facebook: "https://www.facebook.com/",
+      github: "https://github.com/",
+      telegram: "https://t.me/",
+    },
+  ];
+
   return (
-    <>
-      <section className="relative">
-        <img className="w-full h-[600px] object-cover" src="../src/assets/AboutUs_content.jpg" alt="About STEM" />
-        <div className="absolute inset-0 flex flex-col justify-center items-center text-white bg-black bg-opacity-50">
-          <div className="w-max">
-            <h1 className="animate-typing overflow-hidden whitespace-nowrap border-r-4 border-r-white pr-5 text-5xl p-3 text-white font-bold">
-              អំពីយើង
-            </h1>
-          </div>
-          <p className="text-center text-2xl px-4">
-            STEM ដែលមាន​ទម្រង់ពេញ​ Science, technology, engineering, and mathematics) <br className="mt-2"/>
-            ជាការធ្វើការដែលពាក់ព័ន្ធនឹង ផ្នែកវិទ្យាសាស្រ្ត, បច្ចេកវិទ្យា, វិស្វកម្ម និងគណិតវិទ្យា។
+    <div className="w-full font-suwannaphum">
+      {/* Hero Section */}
+      <section className="relative w-full h-[600px] sm:h-[500px] md:h-[550px] lg:h-[600px]">
+        <img
+          className="w-full h-full object-cover"
+          src={AboutUsImg}
+          alt="About STEM"
+        />
+        <div className="absolute inset-0 flex flex-col justify-center items-center text-white bg-black bg-opacity-50 px-4 text-center">
+          <h1
+            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold animate-pulse"
+            data-aos="fade-down"
+            data-aos-duration="1500"
+          >
+            About Us
+          </h1>
+          <p className="mt-4 text-sm sm:text-base md:text-lg lg:text-xl max-w-3xl">
+            I am a passionate Full Stack Developer with experience building
+            responsive and scalable web applications. I enjoy solving complex
+            problems by designing efficient and user-friendly solutions across
+            front-end and back-end systems. I am skilled in modern technologies
+            including React, Next and Spring boot, and database management, with a focus on
+            clean code and performance. My goal is to create impactful software
+            that improves user experiences and solves real-world challenges
           </p>
         </div>
       </section>
-      <section className="py-14 lg:py-24 relative">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-9">
-            <div className="img-box mt-8">
-              <img src="../src/assets/Online learning.gif" alt="Online Learning" className="w-full"/>
-            </div>
-            <div className="lg:pl-[100px] flex items-center">
-              <div className="data w-full">
-                <h2 className="font-manrope font-bold text-4xl lg:text-5xl text-black mb-9 text-center lg:text-left">
-                  អំពី STEM
-                </h2>
-                <p className="font-normal text-xl leading-8 text-gray-500 text-center lg:text-left max-w-2xl mx-auto">
-                  ជាមួយ STEM អ្នកប្រើប្រាស់អាចរៀនតាមប្រព័ន្ធអ៊ីនធឺណិតទៅលើមុខជំនាញជាច្រើនដែលកំពុងពេញនិយម ពិសេសយើងផ្តោតសំខាន់ទៅលើជំនាញ STEM ដើម្បីអោយអ្នកសិក្សាបានយល់ដឹងអំពីសារ:សំខាន់នៃ STEM និងចូលរួមចំណែកក្នុងការអភិវឌ្ឍន៍ប្រទេសរបស់យើងផងដែរ។
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
+
+      {/* Mentors Section */}
+      <section className="flex flex-wrap justify-center gap-6 mt-10 px-4 sm:px-6 lg:px-8">
+        {mentors.map((mentor, index) => (
+          <PersonCard key={index} {...mentor} />
+        ))}
       </section>
-
-      <section className="py-14 lg:py-24 relative">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative">
-          <div className="grid grid-cols-1 lg:grid-cols-2 lg:gap-9">
-            <div className="lg:pr-24 flex items-center">
-              <div className="data w-full">
-                <h2 className="font-manrope font-bold text-4xl lg:text-5xl text-black mb-9 text-center lg:text-left">
-                  គោលបំណងរបស់ពួកយើង
-                </h2>
-                <p className="font-normal text-xl leading-8 text-gray-500 text-center lg:text-left max-w-2xl mx-auto">
-                  ប្រមូលផ្តុំឯកសារ និងវីឌីអូដែលជាភាសាខ្មែរដែលទាក់ទង STEM ដើម្បីជាជំនួយដល់ការលើកកម្ពស់ការបណ្តះបណ្តាលដល់ការសិក្សារទៅលើ STEM។
-                </p>
-              </div>
-            </div>
-            <div className="img-box">
-              <img src="../src/assets/personal goals checklist (1).gif" alt="Purpose of STEM" className="w-full"/>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <div className="w-max mx-auto text-blue-600">
-        <h1 className="animate-typing overflow-hidden whitespace-nowrap border-r-4 text-center border-r-white text-3xl p-3 text-black font-bold">
-          លោកគ្រូនិងអ្នកគ្រូរបស់យើង
-        </h1>
-      </div>
-
-      {/* Our Mentor */}
-     <section className="container mx-auto flex flex-wrap justify-center gap-28">
-  <div className="w-full sm:w-[318.97px] flex-col justify-start items-center inline-flex mb-6">
-    <img src="../src/assets/Mentor Muyleang.jpg" alt="Mentor" className="w-full h-auto"/>
-    <div className="h-[82px] flex-col justify-start items-start flex">
-      <div className="self-stretch text-center text-2xl font-bold font-suwannaphum text-blue-500">Ing Muyleang</div>
-      <div className="self-stretch h-[39px] flex-col justify-start items-center flex">
-        <div className="self-stretch text-center text-black text-[22px] font-medium font-suwannaphum">Mentor</div>
-        <div className="justify-center items-center gap-[7px] inline-flex text-blue-500">
-          <FaFacebook />
-          <FaGithub />
-          <FaTelegram />
-        </div>
-      </div>
     </div>
-  </div>
-
-  <div className="w-full sm:w-[318.97px] flex-col justify-start items-center inline-flex mb-6">
-    <img src="../src/assets/Mentor Muyleang.jpg" alt="Mentor" className="w-full h-auto"/>
-    <div className="h-[82px] flex-col justify-start items-start flex">
-      <div className="self-stretch text-center text-2xl font-bold font-suwannaphum text-blue-500">Sun Jessica</div>
-      <div className="self-stretch h-[39px] flex-col justify-start items-center flex">
-        <div className="self-stretch text-center text-black text-[22px] font-medium font-suwannaphum">Mentor</div>
-        <div className="justify-center items-center gap-[7px] inline-flex text-blue-500">
-          <FaFacebook />
-          <FaGithub />
-          <FaTelegram />
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-      {/* About Us */}
-      <div className="w-max mx-auto text-blue-600">
-        <h1 className="animate-typing overflow-hidden whitespace-nowrap border-r-4 text-center border-r-white text-3xl p-3 text-black font-bold">
-          សមាជិកក្រុមរបស់យើង
-        </h1>
-      </div>
-
-      <div className="w-full h-auto flex flex-col justify-start items-center gap-10">
-        <div className="self-stretch flex flex-wrap justify-center gap-10 text-blue-500">
-          {[
-            { name: 'Sok Van', role: 'Frontend' },
-            { name: 'Nam Ponleu', role: 'Frontend' },
-            { name: 'Luy Kanika', role: 'Frontend' },
-            { name: 'Sek Pisal', role: 'Frontend' },
-            { name: 'Hong Sreyneang', role: 'Frontend' },
-            { name: 'Pon Chanarith', role: 'Frontend' },
-            { name: 'Seng Meng Eam', role: 'Frontend' },
-            { name: 'Boen Thi', role: 'Frontend' },
-            { name: 'Poch Piseth', role: 'Frontend' }
-          ].map((member, index) => (
-            <div key={index} className="w-[318.97px] flex-col justify-start items-center inline-flex mb-6">
-              <img src="../src/assets/Member.jpg" alt={member.name} className="w-full"/>
-              <div className="h-[82px] flex-col justify-start items-start flex">
-                <div className="self-stretch text-center font-suwannaphum text-2xl font-bold text-blue-500">{member.name}</div>
-                <div className="self-stretch h-[39px] flex-col justify-start items-center flex">
-                  <div className="self-stretch text-center text-black   text-[22px] font-medium">{member.role}</div>
-                  <div className="justify-center items-center gap-[5px] inline-flex mt-2">
-                    <FaFacebook />
-                    <FaGithub />
-                    <FaTelegram />
-                  </div>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-        
-      </div>
-      
-    </>
   );
 };
+
+// Redesigned PersonCard
+const PersonCard = ({
+  name,
+  role,
+  description,
+  imgSrc,
+  facebook,
+  github,
+  telegram,
+}) => (
+  <div
+    className="w-full max-w-[300px] text-center py-6 px-6 bg-gradient-to-tr from-blue-500 to-indigo-600 shadow-lg rounded-3xl transform transition-all duration-500 hover:scale-105 hover:shadow-2xl"
+    data-aos="fade-up"
+    data-aos-duration="1500"
+  >
+    {/* Profile Image */}
+    <div className="flex justify-center items-center mb-4">
+      <div className="rounded-full p-1 bg-gradient-to-r from-yellow-400 via-orange-400 to-pink-500">
+        <img
+          src={imgSrc}
+          alt={`${name} photo`}
+          className="w-32 h-32 rounded-full object-cover border-2 border-white shadow-inner"
+        />
+      </div>
+    </div>
+
+    {/* Name & Role */}
+    <h3 className="text-white text-xl md:text-2xl lg:text-3xl font-bold mb-1 drop-shadow-md">
+      {name}
+    </h3>
+    <h4 className="text-yellow-300 text-md md:text-lg lg:text-xl mb-3 font-semibold">
+      {role}
+    </h4>
+
+    {/* Description */}
+    {description && (
+      <p className="text-gray-200 text-sm md:text-base lg:text-lg mb-3">
+        {description}
+      </p>
+    )}
+
+    {/* Social Icons */}
+    <ul className="flex justify-center gap-5 mt-3 text-white text-xl">
+      {facebook && (
+        <a
+          href={facebook}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="hover:text-yellow-400 transition-transform transform hover:scale-125"
+        >
+          <FaFacebook />
+        </a>
+      )}
+      {github && (
+        <a
+          href={github}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="hover:text-yellow-400 transition-transform transform hover:scale-125"
+        >
+          <FaGithub />
+        </a>
+      )}
+      {telegram && (
+        <a
+          href={telegram}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="hover:text-yellow-400 transition-transform transform hover:scale-125"
+        >
+          <FaTelegram />
+        </a>
+      )}
+    </ul>
+  </div>
+);
 
 export default AllAboutUs;

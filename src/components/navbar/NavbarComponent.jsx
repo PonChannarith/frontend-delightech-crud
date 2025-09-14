@@ -1,91 +1,88 @@
-import React from 'react';
-import { NavLink, Link } from 'react-router-dom';
-import { Avatar, Dropdown, Navbar, Button } from 'flowbite-react';
+import React from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import { Navbar, Button } from "flowbite-react";
+import Logo from "../../assets/delightech1.png";
+
 const NavbarComponent = () => {
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  const token = localStorage.getItem("token");
+
+  let user = null;
+  try {
+    const storedUser = localStorage.getItem("user");
+    if (storedUser && storedUser !== "undefined") {
+      user = JSON.parse(storedUser);
+    }
+  } catch (error) {
+    console.error("Failed to parse user:", error);
+  }
+
+  const isActive = (path) => location.pathname === path;
+
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    navigate("/login");
+  };
+
+  const navLinks = [
+    { name: "Category", path: "/category" },
+    { name: "Product", path: "/product" },
+    { name: "About Us", path: "/about-us" },
+  ];
+
   return (
-    <>
-      <nav className="w-full bg-[#16A1DF]">
-        <Navbar fluid  className="bg-[#16A1DF] max-w-[80%] mx-auto ">
-          <Navbar.Brand>
-            <span className="self-center whitespace-nowrap text-xl font-semibold dark:text-white">
-              <Link as={Link} to="/">
-                <img className="w-[90px] h-[60px] object-cover"  src="../src/assets/stemlogo-removebg-preview.png" alt="" />
-              </Link>
-            </span>
-          </Navbar.Brand>
-          <div className="flex md:order-2 items-center space-x-4">
-            <Link to="/login">
-              <Button className="border-1  hover:bg-blue-500 text-white font-suwannaphum">
-                ចូលគណនី
-              </Button>
-            </Link>
-            <Dropdown
-              arrowIcon={false}
-              inline
-              label={
-                <Avatar alt="User settings" img="https://flowbite.com/docs/images/people/profile-picture-5.jpg" rounded />
-              }
-            >
-              <Dropdown.Header>
-                <span className="block text-sm">Bonnie Green</span>
-                <span className="block truncate text-sm font-medium">name@flowbite.com</span>
-              </Dropdown.Header>
-              <Dropdown.Item>Dashboard</Dropdown.Item>
-              <Dropdown.Item>Settings</Dropdown.Item>
-              <Dropdown.Item>Earnings</Dropdown.Item>
-              <Dropdown.Divider />
-              <Dropdown.Item>Sign out</Dropdown.Item>
-            </Dropdown>
-            <Navbar.Toggle />
-          </div>
-          <Navbar.Collapse>
-            <NavLink
-              to="/book"
-              className={({ isActive }) =>
-                `font-suwannaphum text-2xl font-medium  text-white ${isActive ? 'text-yellow-300' : ''}`
-              }
-            >
-              សៀវភៅ
-            </NavLink>
-            <NavLink
-              to="/lesson"
-              className={({ isActive }) =>
-                `font-suwannaphum text-2xl font-medium  text-white ${isActive ? 'text-yellow-300' : ''}`
-              }
-            >
-              មេរៀន
-            </NavLink>
-            <NavLink
-              to="/forum"
-              className={({ isActive }) =>
-                `font-suwannaphum text-2xl font-medium  text-white ${isActive ? 'text-yellow-300' : ''}`
-              }
-            >
-              វេទិកា
-            </NavLink>
-            <NavLink
-              to="/blog"
-              className={({ isActive }) =>
-                `font-suwannaphum text-2xl font-medium  text-white ${isActive ? 'text-yellow-300' : ''}`
-              }
-            >
-              ប្លុក
-            </NavLink>
-            <NavLink
-              to="/about-us"
-              className={({ isActive }) =>
-                `font-suwannaphum text-2xl font-medium  text-white ${isActive ? 'text-yellow-300' : ''}`
-              }
-            >
-              អំពីយើង
-            </NavLink>
-          </Navbar.Collapse>
-        </Navbar>
-      </nav>
-    </>
+    <Navbar fluid rounded className="bg-green-600 text-white shadow-lg px-4 py-2 w-full">
+      {/* Logo */}
+      <Navbar.Brand href="/">
+        <img
+          src={Logo}
+          className="mr-3 h-12 w-12 object-cover rounded-full"
+          alt="Logo"
+        />
+        <span className="self-center text-xl font-semibold font-suwannaphum text-white">
+          Delightech
+        </span>
+      </Navbar.Brand>
+
+      {/* Right side: Login/Logout */}
+      <div className="flex md:order-2 border-2 bg-pink-500 rounded-full items-center space-x-2 font-suwannaphum">
+        {!token ? (
+          <Button gradientMonochrome="green" onClick={() => navigate("/login")}>
+            Login
+          </Button>
+        ) : (
+          <>
+            <span className="hidden md:block text-sm font-medium">{user?.email}</span>
+            <Button color="failure" onClick={handleLogout}>
+              Logout
+            </Button>
+          </>
+        )}
+        <Navbar.Toggle />
+      </div>
+
+      {/* Navbar Links */}
+      <Navbar.Collapse>
+        {navLinks.map((link) => (
+          <Button
+            key={link.name}
+            onClick={() => navigate(link.path)}
+            color="transparent"
+            className={`block px-4 py-2 rounded transition-all font-suwannaphum
+              ${isActive(link.path) 
+                ? "bg-white text-green-600 font-bold shadow-lg" 
+                : "text-white hover:bg-green-700 hover:text-white"}`
+            }
+          >
+            {link.name}
+          </Button>
+        ))}
+      </Navbar.Collapse>
+    </Navbar>
   );
-}
+};
 
 export default NavbarComponent;
-
-            
